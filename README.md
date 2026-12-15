@@ -32,7 +32,7 @@ Proyek ini dibuat untuk **Final Project / Ujian Praktik Pemrograman Web** dengan
 |:---:|------|-----|-------|
 | 1 | Kevin Jonathan | `NRP` | `isi tugas` |
 | 2 | Anargya Sean | `NRP` | `isi tugas` |
-| 3 | Dylan | `NRP` | `Dokumentasi README, integrasi modul dashboard & CRUD ke repository, perbaikan bug login (config/database.php), pengujian fungsional & keamanan` |
+| 3 | Dylan | `5025251189` | `Dokumentasi README, integrasi modul dashboard & CRUD ke repository, perbaikan bug login (config/database.php), pengujian fungsional & keamanan` |
 
 ---
 
