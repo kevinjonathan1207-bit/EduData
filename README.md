@@ -104,11 +104,11 @@ Proyek ini dibuat untuk **Final Project / Ujian Praktik Pemrograman Web** dengan
 - [x] Data ditampilkan dari database
 - [x] `password_hash()` dan `password_verify()`
 - [x] Prepared statements (PDO)
-- [ ] Screenshot login dan dashboard
-- [ ] Screenshot proses CRUD
-- [ ] Screenshot hasil pengujian
-- [ ] Source code ZIP dan database SQL
-- [ ] README dan video demonstrasi 3–5 menit
+- [x] Screenshot login dan dashboard
+- [x] Screenshot proses CRUD
+- [x] Screenshot hasil pengujian
+- [x] Source code ZIP dan database SQL
+- [x] README dan video demonstrasi 3–5 menit
 
 ---
 
