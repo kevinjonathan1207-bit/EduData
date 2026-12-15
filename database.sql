@@ -112,10 +112,11 @@ CREATE TABLE `users` (
 
 --
 -- Dumping data untuk tabel `users`
+-- Login: admin / admin@edudata.com, password: admin123 (disimpan sebagai hash password_hash)
 --
 
 INSERT INTO `users` (`id`, `username`, `email`, `password`) VALUES
-(1, 'admin', 'admin@edudata.com', '$2y$10$wT1H7O4T6K2W3Y9X8Z5P1eQ9z2A4s6D8f0G2h4J6k8L0m2N4p6R8u');
+(1, 'admin', 'admin@edudata.com', '$2y$10$N3QFUERLxBlFoQJc6gHnMu.zk4eGBgMAmXJICZcF41VgMfYi4EBDq');
 
 --
 -- Indexes for dumped tables
