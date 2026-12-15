@@ -1,0 +1,71 @@
+<?php
+require_once __DIR__ . '/../includes/auth.php';
+require_once __DIR__ . '/../config/database.php';
+
+$pageTitle = 'Tambah Mahasiswa';
+
+// Data dropdown dari database
+[$programs, $years] = getReferenceData($pdo);
+
+// Nilai awal form (kosong)
+$data = ['nim' => '', 'full_name' => '', 'email' => '', 'gender' => '', 'phone' => '',
+         'address' => '', 'program_id' => 0, 'academic_year_id' => 0];
+$errors = [];
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    if (!verifyCsrf()) {
+        setFlash('danger', 'Sesi formulir tidak valid. Silakan coba lagi.');
+        redirect('create.php');
+    }
+
+    $data   = getStudentInput();
+    $errors = validateStudent($pdo, $data);
+
+    if (!$errors) {
+        $stmt = $pdo->prepare(
+            'INSERT INTO students (nim, full_name, email, gender, phone, address, program_id, academic_year_id)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?)'
+        );
+        $stmt->execute([
+            $data['nim'], $data['full_name'], $data['email'], $data['gender'],
+            $data['phone'], $data['address'], $data['program_id'], $data['academic_year_id'],
+        ]);
+
+        setFlash('success', 'Mahasiswa berhasil ditambahkan.');
+        redirect('index.php');
+    }
+}
+
+require __DIR__ . '/../includes/header.php';
+require __DIR__ . '/../includes/sidebar.php';
+?>
+<div class="breadcrumbs"><a href="index.php">Data mahasiswa</a><span>/</span><span>Tambah mahasiswa</span></div><div class="page-heading form-page-heading"><div><span class="eyebrow">DATA BARU</span><h1>Tambah mahasiswa</h1><p>Lengkapi informasi mahasiswa di bawah ini.</p></div></div>
+  <form id="student-form" class="form-layout" method="POST" action="create.php" novalidate>
+    <?= csrfField() ?>
+    <section class="surface-card form-card"><div class="form-section-title"><span class="section-number">01</span><div><h2>Informasi pribadi</h2><p>Data identitas dan kontak mahasiswa.</p></div></div><div class="form-fields">
+      <div class="field"><label class="form-label" for="nim">Nomor Induk Mahasiswa <span class="required-mark">*</span></label><input class="form-control<?= invalidClass($errors, 'nim') ?>" id="nim" name="nim" value="<?= e($data['nim']) ?>" maxlength="20" pattern="[0-9]{8,20}" inputmode="numeric" data-digits-only placeholder="Contoh: 2024001234" required><div class="invalid-feedback"><?= errorText($errors, 'nim', 'NIM wajib diisi, berupa angka 8–20 digit.') ?></div></div>
+      <div class="field"><label class="form-label" for="full_name">Nama lengkap <span class="required-mark">*</span></label><input class="form-control<?= invalidClass($errors, 'full_name') ?>" id="full_name" name="full_name" value="<?= e($data['full_name']) ?>" minlength="3" maxlength="100" placeholder="Nama sesuai identitas" required><div class="invalid-feedback"><?= errorText($errors, 'full_name', 'Nama lengkap wajib diisi.') ?></div></div>
+      <div class="field"><label class="form-label" for="email">Email <span class="required-mark">*</span></label><input class="form-control<?= invalidClass($errors, 'email') ?>" id="email" name="email" type="email" value="<?= e($data['email']) ?>" maxlength="100" placeholder="nama@email.com" required><div class="invalid-feedback"><?= errorText($errors, 'email', 'Masukkan alamat email yang valid.') ?></div></div>
+      <div class="field"><label class="form-label" for="gender">Jenis kelamin <span class="required-mark">*</span></label><select class="form-select<?= invalidClass($errors, 'gender') ?>" id="gender" name="gender" required><option value="">Pilih jenis kelamin</option>
+        <?php foreach (GENDERS as $gender): ?>
+          <option value="<?= e($gender) ?>" <?= $data['gender'] === $gender ? 'selected' : '' ?>><?= e($gender) ?></option>
+        <?php endforeach; ?>
+      </select><div class="invalid-feedback"><?= errorText($errors, 'gender', 'Pilih jenis kelamin.') ?></div></div>
+      <div class="field"><label class="form-label" for="phone">Nomor telepon <span class="required-mark">*</span></label><input class="form-control<?= invalidClass($errors, 'phone') ?>" id="phone" name="phone" type="tel" value="<?= e($data['phone']) ?>" maxlength="20" pattern="\+?[0-9]{10,15}" placeholder="08xxxxxxxxxx" required><div class="invalid-feedback"><?= errorText($errors, 'phone', 'Nomor telepon wajib diisi, 10–15 digit angka.') ?></div></div>
+      <div class="field field-full"><label class="form-label" for="address">Alamat <span class="required-mark">*</span></label><textarea class="form-control<?= invalidClass($errors, 'address') ?>" id="address" name="address" rows="3" minlength="5" maxlength="500" placeholder="Alamat tempat tinggal mahasiswa" required><?= e($data['address']) ?></textarea><div class="invalid-feedback"><?= errorText($errors, 'address', 'Alamat wajib diisi (minimal 5 karakter).') ?></div></div>
+    </div></section>
+    <section class="surface-card form-card"><div class="form-section-title"><span class="section-number">02</span><div><h2>Informasi akademik</h2><p>Pilih program studi dan tahun akademik.</p></div></div><div class="form-fields">
+      <div class="field"><label class="form-label" for="program_id">Program studi <span class="required-mark">*</span></label><select class="form-select<?= invalidClass($errors, 'program_id') ?>" id="program_id" name="program_id" required><option value="">Pilih program studi</option>
+        <?php foreach ($programs as $program): ?>
+          <option value="<?= (int) $program['id'] ?>" <?= (int) $data['program_id'] === (int) $program['id'] ? 'selected' : '' ?>><?= e($program['program_name']) ?></option>
+        <?php endforeach; ?>
+      </select><div class="invalid-feedback"><?= errorText($errors, 'program_id', 'Pilih program studi.') ?></div></div>
+      <div class="field"><label class="form-label" for="academic_year_id">Tahun akademik <span class="required-mark">*</span></label><select class="form-select<?= invalidClass($errors, 'academic_year_id') ?>" id="academic_year_id" name="academic_year_id" required><option value="">Pilih tahun akademik</option>
+        <?php foreach ($years as $year): ?>
+          <option value="<?= (int) $year['id'] ?>" <?= (int) $data['academic_year_id'] === (int) $year['id'] ? 'selected' : '' ?>><?= e($year['year_name']) ?></option>
+        <?php endforeach; ?>
+      </select><div class="invalid-feedback"><?= errorText($errors, 'academic_year_id', 'Pilih tahun akademik.') ?></div></div>
+    </div></section>
+    <div class="form-actions"><a class="btn btn-outline-secondary" href="index.php">Kembali</a><button class="btn btn-primary" type="submit"><span class="btn-plus">✓</span> Simpan mahasiswa</button></div>
+  </form>
+<?php require __DIR__ . '/../includes/footer.php'; ?>

@@ -19,14 +19,14 @@ $lockSeconds = 60;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $identity    = trim((string) ($_POST['identity'] ?? ''));
-    $password    = (string) ($_POST['password'] ?? '');
+    $inputPassword = (string) ($_POST['password'] ?? '');
     $lockedUntil = $_SESSION['login_locked_until'] ?? 0;
 
     if (!verifyCsrf()) {
         $error = 'Sesi formulir tidak valid. Muat ulang halaman lalu coba lagi.';
     } elseif ($lockedUntil > time()) {
         $error = 'Terlalu banyak percobaan gagal. Coba lagi dalam ' . ($lockedUntil - time()) . ' detik.';
-    } elseif ($identity === '' || $password === '') {
+    } elseif ($identity === '' || $inputPassword === '') {
         $error = 'Username/email dan kata sandi wajib diisi.';
     } else {
         require_once __DIR__ . '/../config/database.php';
@@ -36,7 +36,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $stmt->execute([$identity, $identity]);
         $user = $stmt->fetch();
 
-        if ($user && password_verify($password, $user['password'])) {
+        if ($user && password_verify($inputPassword, $user['password'])) {
             // Login berhasil: ganti ID session untuk mencegah session fixation
             session_regenerate_id(true);
             unset($_SESSION['login_attempts'], $_SESSION['login_locked_until']);
@@ -78,9 +78,7 @@ if ($error !== '') {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8fafc">
   <title>Masuk | EduData</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="../assets/css/fonts.css" rel="stylesheet">
   <link href="../assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
   <link href="../assets/css/style.css" rel="stylesheet">
 </head>

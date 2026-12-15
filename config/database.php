@@ -3,13 +3,15 @@
  * Koneksi database dengan PDO.
  */
 
-$host     = 'localhost';
-$dbname   = 'edudata_db';
-$username = 'root';
-$password = ''; // Default XAMPP kosong
+// Nama variabel diberi awalan db_ agar tidak menimpa variabel halaman
+// (mis. $password di auth/login.php) saat file ini di-require.
+$dbHost = 'localhost';
+$dbName = 'edudata_db';
+$dbUser = 'root';
+$dbPass = ''; // Default XAMPP kosong
 
 try {
-    $pdo = new PDO("mysql:host=$host;dbname=$dbname;charset=utf8mb4", $username, $password);
+    $pdo = new PDO("mysql:host=$dbHost;dbname=$dbName;charset=utf8mb4", $dbUser, $dbPass);
     // Lempar exception jika ada query SQL yang salah
     $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
     // Hasil query default berupa array asosiatif
