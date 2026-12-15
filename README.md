@@ -28,11 +28,11 @@ Proyek ini dibuat untuk **Final Project / Ujian Praktik Pemrograman Web** dengan
 
 ## Anggota Kelompok
 
-| No. | Nama | NIM | Tugas |
+| No. | Nama | NRP| Tugas |
 |:---:|------|-----|-------|
-| 1 | Kevin Jonathan | `NIM` | `isi tugas` |
-| 2 | Anargya Sean | `NIM` | `isi tugas` |
-| 3 | Dylan | `NIM` | `isi tugas` |
+| 1 | Kevin Jonathan | `NRP` | `isi tugas` |
+| 2 | Anargya Sean | `NRP` | `isi tugas` |
+| 3 | Dylan | `NRP` | `isi tugas` |
 
 ---
 
