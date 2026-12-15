@@ -31,7 +31,7 @@ Proyek ini dibuat untuk **Final Project / Ujian Praktik Pemrograman Web** dengan
 | No. | Nama | NRP| Tugas |
 |:---:|------|-----|-------|
 | 1 | Kevin Jonathan | `5025251080` | `Konversi frontend ke .php, membuat database, Integrasi struktur folder sesuai PRD, layout bersama & middleware auth, logout & hapus data, keamanan aplikasi (PDO, CSRF, .htaccess)` |
-| 2 | Anargya Sean | `NRP` | `isi tugas` |
+| 2 | Anargya Sean | `5025251194` | `Membuat bagian frontend (Js, CSS, Semua halaman website) & merapikan format code` |
 | 3 | Dylan | `5025251189` | `Dokumentasi README, integrasi modul dashboard & CRUD ke repository, perbaikan bug login (config/database.php), pengujian fungsional & keamanan` |
 
 ---
