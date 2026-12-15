@@ -382,18 +382,3 @@ Font: **Manrope** (judul) dan **DM Sans** (teks), disimpan lokal di `assets/font
 
 ---
 
-## Video Demonstrasi
-
-Video demo (3–5 menit): **`tautan video`**
-
----
-
-## Berkas Pengumpulan
-
-| Berkas | Nama File |
-|--------|-----------|
-| Source code | `UAS_PemrogramanWeb_NIM_Nama.zip` |
-| Database | `UAS_PemrogramanWeb_NIM_Nama.sql` |
-| Laporan & screenshot | `UAS_PemrogramanWeb_NIM_Nama.pdf` |
-| README | `README.md` (file ini) |
-| Video demo | Tautan di bagian [Video Demonstrasi](#video-demonstrasi) |
