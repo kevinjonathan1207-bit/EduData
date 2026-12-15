@@ -1,14 +1,9 @@
 <?php
-/**
- * Penutup layout halaman internal + toast notifikasi + script.
- * Pesan dari setFlash() di PHP dikirim ke toast lewat atribut data-flash-*,
- * lalu ditampilkan oleh assets/js/script.js.
- */
 $flash = getFlash();
 ?>
-  </div><!-- /.page-content -->
+  </div>
 </main>
-</div><!-- /.app-layout -->
+</div>
 
 <div class="toast-container position-fixed bottom-0 end-0 p-3">
   <div id="app-toast" class="toast" role="status" aria-live="polite"

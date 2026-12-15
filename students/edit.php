@@ -4,14 +4,12 @@ require_once __DIR__ . '/../config/database.php';
 
 $pageTitle = 'Edit Mahasiswa';
 
-// 1. Ambil id dari URL (edit.php?id=3) dan pastikan angka
 $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
 if (!$id) {
     setFlash('danger', 'ID mahasiswa tidak valid.');
     redirect('index.php');
 }
 
-// 2. Ambil data mahasiswa yang dipilih untuk mengisi form
 $stmt = $pdo->prepare(
     'SELECT id, nim, full_name, email, gender, phone, address, program_id, academic_year_id
      FROM students WHERE id = ?'
@@ -26,10 +24,9 @@ if (!$student) {
 
 [$programs, $years] = getReferenceData($pdo);
 
-$data   = $student; // form terisi data lama
+$data   = $student;
 $errors = [];
 
-// 3. Proses simpan perubahan
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!verifyCsrf()) {
         setFlash('danger', 'Sesi formulir tidak valid. Silakan coba lagi.');
@@ -37,7 +34,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     $data   = getStudentInput();
-    $errors = validateStudent($pdo, $data, $id); // $id: NIM milik sendiri tidak dianggap ganda
+    $errors = validateStudent($pdo, $data, $id);
 
     if (!$errors) {
         $stmt = $pdo->prepare(

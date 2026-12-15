@@ -1,14 +1,10 @@
 <?php
-/**
- * Dashboard admin.
- * Desain: dashboard.html (frontend). Data: query statistik dari MySQL (PDO).
- */
 require_once __DIR__ . '/includes/auth.php';
 require_once __DIR__ . '/config/database.php';
 
 $pageTitle = 'Dashboard';
 
-// ---------- Kartu statistik ----------
+// Ringkasan data untuk kartu statistik.
 $stmt = $pdo->prepare(
     'SELECT
         (SELECT COUNT(*) FROM students)       AS total_students,
@@ -20,8 +16,7 @@ $stats = $stmt->fetch();
 
 $totalStudents = (int) $stats['total_students'];
 
-// ---------- Jumlah mahasiswa per program studi ----------
-// LEFT JOIN agar program studi tanpa mahasiswa tetap tampil (jumlah 0)
+// LEFT JOIN mempertahankan program studi yang belum memiliki mahasiswa.
 $stmt = $pdo->prepare(
     'SELECT sp.program_name, COUNT(s.id) AS total
      FROM study_programs sp
@@ -32,7 +27,6 @@ $stmt = $pdo->prepare(
 $stmt->execute();
 $programSummary = $stmt->fetchAll();
 
-// ---------- Mahasiswa terbaru ----------
 $latestLimit = 4;
 $stmt = $pdo->prepare(
     'SELECT s.nim, s.full_name, sp.program_name
@@ -84,7 +78,7 @@ require __DIR__ . '/includes/sidebar.php';
         <div id="program-summary" class="program-summary">
           <?php foreach ($programSummary as $row):
               $count = (int) $row['total'];
-              // Sama seperti versi frontend: bar minimal 7% jika ada datanya
+              // Pertahankan minimum 7% agar nilai positif tetap terlihat.
               $percent = $totalStudents > 0 ? max($count / $totalStudents * 100, $count > 0 ? 7 : 0) : 0;
           ?>
             <div class="program-row">

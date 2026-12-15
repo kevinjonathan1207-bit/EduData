@@ -4,7 +4,6 @@ require_once __DIR__ . '/../config/database.php';
 
 $pageTitle = 'Data Mahasiswa';
 
-// Kata kunci pencarian dari URL: index.php?q=...
 $q = trim((string) ($_GET['q'] ?? ''));
 
 $sql = 'SELECT s.id, s.nim, s.full_name, s.email, s.gender,
@@ -16,7 +15,7 @@ $params = [];
 
 if ($q !== '') {
     $sql .= ' WHERE s.nim LIKE ? OR s.full_name LIKE ? OR sp.program_name LIKE ?';
-    $keyword = '%' . addcslashes($q, '%_\\') . '%'; // % dan _ diketik user dianggap huruf biasa
+    $keyword = '%' . addcslashes($q, '%_\\') . '%';
     $params  = [$keyword, $keyword, $keyword];
 }
 $sql .= ' ORDER BY s.created_at DESC, s.id DESC';
@@ -25,7 +24,6 @@ $stmt = $pdo->prepare($sql);
 $stmt->execute($params);
 $students = $stmt->fetchAll();
 
-// Total semua mahasiswa (untuk teks "x dari y")
 $stmt = $pdo->prepare('SELECT COUNT(*) FROM students');
 $stmt->execute();
 $totalAll = (int) $stmt->fetchColumn();

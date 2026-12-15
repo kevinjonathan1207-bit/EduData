@@ -4,10 +4,7 @@ require_once __DIR__ . '/../config/database.php';
 
 $pageTitle = 'Tambah Mahasiswa';
 
-// Data dropdown dari database
 [$programs, $years] = getReferenceData($pdo);
-
-// Nilai awal form (kosong)
 $data = ['nim' => '', 'full_name' => '', 'email' => '', 'gender' => '', 'phone' => '',
          'address' => '', 'program_id' => 0, 'academic_year_id' => 0];
 $errors = [];

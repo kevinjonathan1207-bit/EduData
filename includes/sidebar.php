@@ -1,12 +1,4 @@
 <?php
-/**
- * Sidebar + topbar (pengganti fungsi mountShell() di app.js).
- * Di-include setelah header.php. File ini juga membuka <main class="main-area">
- * dan <div class="page-content">, yang nanti ditutup oleh footer.php.
- * Variabel $base dan $page berasal dari header.php.
- */
-
-// Ikon SVG yang sama dengan versi frontend
 $icons = [
     'grid'   => '<rect x="3" y="3" width="7" height="7" rx="1.3"/><rect x="14" y="3" width="7" height="7" rx="1.3"/><rect x="3" y="14" width="7" height="7" rx="1.3"/><rect x="14" y="14" width="7" height="7" rx="1.3"/>',
     'users'  => '<path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
@@ -14,7 +6,6 @@ $icons = [
 ];
 $icon = fn(string $name) => '<svg viewBox="0 0 24 24" aria-hidden="true">' . $icons[$name] . '</svg>';
 
-// Menu aktif: halaman form tambah/edit tetap menandai menu "Data mahasiswa"
 $current = $page === 'student-form' ? 'students' : $page;
 
 $topbarTitle = [

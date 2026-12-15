@@ -1,13 +1,5 @@
 <?php
-/**
- * Fungsi bantu yang dipakai semua halaman:
- * session, path dinamis, escape output, flash message (toast), CSRF,
- * tampilan avatar, serta data referensi & validasi form mahasiswa.
- */
-
-// ---------------------------------------------------------------
-// Session (cookie httponly agar tidak bisa dibaca JavaScript)
-// ---------------------------------------------------------------
+// Konfigurasi sesi membatasi akses cookie dari JavaScript.
 if (session_status() === PHP_SESSION_NONE) {
     session_set_cookie_params([
         'lifetime' => 0,
@@ -18,16 +10,7 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
-// ---------------------------------------------------------------
-// Path & halaman aktif
-// ---------------------------------------------------------------
-
-/**
- * Prefix path relatif dari halaman yang sedang dibuka ke root aplikasi.
- * dashboard.php          -> ''
- * students/index.php     -> '../'
- * Otomatis, jadi aman dipanggil dari root maupun subfolder.
- */
+// Prefix path relatif dibuat dari lokasi halaman saat ini.
 function basePath(): string
 {
     $appRoot   = str_replace('\\', '/', realpath(__DIR__ . '/..'));
@@ -40,10 +23,6 @@ function basePath(): string
     return $relative === '' ? '' : str_repeat('../', substr_count($relative, '/') + 1);
 }
 
-/**
- * Nama halaman untuk atribut <body data-page> dan menu aktif:
- * 'dashboard', 'students', 'student-form', atau 'login'.
- */
 function currentPage(): string
 {
     $script = str_replace('\\', '/', $_SERVER['SCRIPT_NAME']);
@@ -59,11 +38,7 @@ function currentPage(): string
     return 'dashboard';
 }
 
-// ---------------------------------------------------------------
-// Keamanan & utilitas
-// ---------------------------------------------------------------
-
-/** Escape output HTML (mencegah XSS). */
+// Escape output sebelum ditampilkan di HTML.
 function e($value): string
 {
     return htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
@@ -75,13 +50,11 @@ function redirect(string $url): void
     exit;
 }
 
-/** Simpan notifikasi untuk ditampilkan sebagai toast di halaman berikutnya. */
 function setFlash(string $type, string $message): void
 {
     $_SESSION['flash'] = ['type' => $type, 'message' => $message];
 }
 
-/** Ambil lalu hapus notifikasi. */
 function getFlash(): ?array
 {
     $flash = $_SESSION['flash'] ?? null;
@@ -89,7 +62,6 @@ function getFlash(): ?array
     return $flash;
 }
 
-/** Token CSRF untuk setiap form POST. */
 function csrfToken(): string
 {
     if (empty($_SESSION['csrf_token'])) {
@@ -109,11 +81,7 @@ function verifyCsrf(): bool
     return is_string($token) && hash_equals(csrfToken(), $token);
 }
 
-// ---------------------------------------------------------------
-// Tampilan (sama dengan fungsi initials/avatarClass di JS frontend)
-// ---------------------------------------------------------------
-
-/** "Nadia Putri Ramadhan" -> "NP" */
+// Menghasilkan inisial dua kata pertama untuk avatar.
 function initials(string $name): string
 {
     $parts  = preg_split('/\s+/', trim($name), -1, PREG_SPLIT_NO_EMPTY);
@@ -124,7 +92,7 @@ function initials(string $name): string
     return $result !== '' ? $result : 'ED';
 }
 
-/** Warna avatar berdasarkan huruf pertama nama. */
+// Pilih warna avatar secara konsisten berdasarkan nama.
 function avatarClass(string $name): string
 {
     if ($name === '') {
@@ -134,7 +102,6 @@ function avatarClass(string $name): string
     return $classes[mb_ord(mb_substr($name, 0, 1)) % 4];
 }
 
-/** Tanggal format Indonesia, mis. "15 Desember 2026". */
 function tanggalIndonesia(?int $timestamp = null): string
 {
     $bulan = [1 => 'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
@@ -143,29 +110,18 @@ function tanggalIndonesia(?int $timestamp = null): string
     return date('j', $timestamp) . ' ' . $bulan[(int) date('n', $timestamp)] . ' ' . date('Y', $timestamp);
 }
 
-// ---------------------------------------------------------------
-// Bantuan form: tandai field error dari validasi PHP
-// ---------------------------------------------------------------
-
-/** ' is-invalid' jika field punya error, '' jika tidak. */
 function invalidClass(array $errors, string $field): string
 {
     return isset($errors[$field]) ? ' is-invalid' : '';
 }
 
-/** Pesan error dari PHP, atau pesan bawaan jika tidak ada error. */
 function errorText(array $errors, string $field, string $default): string
 {
     return e($errors[$field] ?? $default);
 }
 
-// ---------------------------------------------------------------
-// Data mahasiswa (dipakai students/create.php & students/edit.php)
-// ---------------------------------------------------------------
-
 const GENDERS = ['Laki-laki', 'Perempuan'];
 
-/** Data dropdown program studi & tahun akademik dari database. */
 function getReferenceData(PDO $pdo): array
 {
     $stmt = $pdo->prepare('SELECT id, program_code, program_name FROM study_programs ORDER BY program_name');
@@ -179,7 +135,6 @@ function getReferenceData(PDO $pdo): array
     return [$programs, $years];
 }
 
-/** Ambil & rapikan input form mahasiswa dari $_POST. */
 function getStudentInput(): array
 {
     return [
@@ -194,11 +149,6 @@ function getStudentInput(): array
     ];
 }
 
-/**
- * Validasi data mahasiswa di sisi server.
- * $excludeId diisi id mahasiswa saat edit, agar NIM miliknya sendiri tidak dianggap ganda.
- * Mengembalikan array pesan error per field (kosong = valid).
- */
 function validateStudent(PDO $pdo, array $data, int $excludeId = 0): array
 {
     $errors = [];

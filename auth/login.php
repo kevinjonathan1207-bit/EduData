@@ -1,11 +1,6 @@
 <?php
-/**
- * Halaman login admin.
- * Desain: login.html (frontend). Logika: PDO + password_verify() + session.
- */
 require_once __DIR__ . '/../includes/functions.php';
 
-// Sudah login? langsung ke dashboard
 if (!empty($_SESSION['admin_id'])) {
     redirect('../dashboard.php');
 }
@@ -13,7 +8,6 @@ if (!empty($_SESSION['admin_id'])) {
 $error    = '';
 $identity = '';
 
-// Batas percobaan: 5x gagal -> kunci 60 detik
 $maxAttempts = 5;
 $lockSeconds = 60;
 
@@ -31,13 +25,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } else {
         require_once __DIR__ . '/../config/database.php';
 
-        // Cari admin berdasarkan username ATAU email (prepared statement)
+        // Cari akun melalui identifier yang dapat berupa username atau email.
         $stmt = $pdo->prepare('SELECT id, username, email, password FROM users WHERE username = ? OR email = ? LIMIT 1');
         $stmt->execute([$identity, $identity]);
         $user = $stmt->fetch();
 
         if ($user && password_verify($inputPassword, $user['password'])) {
-            // Login berhasil: ganti ID session untuk mencegah session fixation
+            // Regenerasi sesi setelah autentikasi berhasil.
             session_regenerate_id(true);
             unset($_SESSION['login_attempts'], $_SESSION['login_locked_until']);
 
@@ -49,7 +43,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             redirect('../dashboard.php');
         }
 
-        // Login gagal
         $_SESSION['login_attempts'] = ($_SESSION['login_attempts'] ?? 0) + 1;
         if ($_SESSION['login_attempts'] >= $maxAttempts) {
             $_SESSION['login_attempts']     = 0;
@@ -61,7 +54,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-// Pesan dari halaman lain (mis. "berhasil keluar" atau "silakan login")
 $flash = getFlash();
 if ($error !== '') {
     $alertType = 'danger';

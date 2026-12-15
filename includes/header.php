@@ -1,9 +1,4 @@
 <?php
-/**
- * Bagian <head> dan pembuka layout halaman internal.
- * Set $pageTitle sebelum include (opsional), contoh: $pageTitle = 'Dashboard';
- * Path CSS/JS dihitung otomatis lewat basePath(), aman dari root maupun students/.
- */
 require_once __DIR__ . '/functions.php';
 
 $base      = basePath();
