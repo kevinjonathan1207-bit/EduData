@@ -22,6 +22,11 @@ SET time_zone = "+00:00";
 CREATE DATABASE IF NOT EXISTS `edudata_db`;
 USE `edudata_db`;
 
+-- Hapus tabel lama (jika ada) agar file ini bisa di-import ulang tanpa error "Table already exists"
+SET FOREIGN_KEY_CHECKS = 0;
+DROP TABLE IF EXISTS `students`, `users`, `study_programs`, `academic_years`;
+SET FOREIGN_KEY_CHECKS = 1;
+
 -- --------------------------------------------------------
 
 --
